@@ -1,0 +1,11 @@
+
+Flask
+gunicorn
+pdfplumber
+pytesseract
+reportlab
+openpyxl
+pypdf
+pdf2image
+Pillow
+pandas

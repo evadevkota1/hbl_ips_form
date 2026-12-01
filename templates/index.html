@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HBL NCHL-IPS Auto-Filler</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <span class="badge">HBL</span>
+    <h1>NCHL-IPS Fund Transfer Form — Auto Filler</h1>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="notice">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="card">
+      <h2>1. Upload a document</h2>
+      <p style="color:#6b6b6b; font-size:14px;">
+        Upload an insurance form or Nepal Customs Declaration Form (PDF, JPG or PNG).
+        For customs duty, the tool uses the Bhairahawa Customs Office as creditor,
+        takes the <b>Total declaration</b> as the payment amount, uses the customs
+        reference/date, and matches the importer to your saved sender bank account.
+      </p>
+      <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <div class="field" style="margin-bottom:14px;">
+          <label for="document_type">Document Type</label>
+          <select id="document_type" name="document_type">
+            <option value="insurance">Insurance Form</option>
+            <option value="custom_duty">Customs Declaration / Custom Office</option>
+          </select>
+        </div>
+        <div class="dropzone">
+          <div>Drop the document here, or choose a file</div>
+          <input type="file" name="insurance_form" accept=".pdf,.jpg,.jpeg,.png" required>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Read form &amp; continue →</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <ol style="font-size:14px; color:#444; line-height:1.7;">
+        <li>Upload the insurer's policy document.</li>
+        <li>The tool extracts the required beneficiary/sender details and amount.</li>
+        <li>It matches the insurer and company against your saved bank account list and pre-fills
+            the NCHL-IPS form — you review and correct anything before generating.</li>
+        <li>Download the filled PDF, ready to print and sign.</li>
+      </ol>
+      <p class="flag">Note: scanned documents sometimes have stamps or watermarks over the amount
+        or date — always double-check those two fields on the review screen before submitting to
+        the bank.</p>
+    </div>
+  </main>
+</body>
+</html>
