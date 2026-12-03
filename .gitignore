@@ -17,3 +17,4 @@ __pycache__/
 
 # Confidential bank account information
 bank_ac_numbers.xlsx
+*.b64
